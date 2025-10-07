@@ -1,11 +1,11 @@
 
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Dashboard from './component/Dashboard'
+import Dashboard from './Component/Dashboard'
 import AdminLogin from './Admin/AdminLogin'
 import AdminHome1 from './Admin/AdminHome1'
 import ComputerScience from './admin-views/academics/ComputerScience';
-import Academics from './component/front-views/Academics';
+import Academics from './Component/front-views/Academics';
 import Finance from './admin-views/finance/Finance'
 import FeeScholarship from './admin-views/finance/FeeScholership'
 import ExpenseSummary from './admin-views/finance/ExpenseSummary'

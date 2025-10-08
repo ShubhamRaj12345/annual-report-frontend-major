@@ -42,180 +42,63 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
     return () => clearInterval(interval);
   }, [slides.length]);
 
-  // Render Home view if currentView is "home"
-  if (currentView === "home") {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-900 to-indigo-800 text-white">
-        {/* Animated Background Elements */}
-        <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-0 w-72 h-72 bg-blue-600 rounded-full filter blur-3xl opacity-20 animate-pulse"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600 rounded-full filter blur-3xl opacity-20 animate-pulse delay-1000"></div>
-        </div>
-
-        <header className="fixed top-0 w-full z-50 bg-white/10 backdrop-blur-md border-b border-white/10 shadow-lg">
-          <div className="w-full px-6 py-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <img
-                  src={SISTecLogo}
-                  alt="SISTec Logo"
-                  className="h-16 w-16 rounded-xl shadow-lg"
-                />
-                <div>
-                  <h1 className="text-2xl md:text-4xl font-bold text-white">
-                    Annual Report Portal
-                  </h1>
-                  <p className="text-sm mt-1 text-blue-200">
-                    Sagar Institute of Science & Technology
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                {isAdminLoggedIn && (
-                  <button
-                    onClick={() => setIsAdminLoggedIn(false)}
-                    className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-medium transition-all duration-300 backdrop-blur-sm border border-white/20 hover:scale-105"
-                  >
-                    Admin Logout
-                  </button>
-                )}
-                <button
-                  onClick={goBackToDashboard}
-                  className="bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-lg font-medium transition-all duration-300 backdrop-blur-sm border border-white/20 hover:scale-105"
-                >
-                  Back to Dashboard
-                </button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <div className="pt-32 pb-20 px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-              {/* Left Content */}
-              <div className="flex-1 text-center lg:text-left">
-                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                  Welcome to <span className="text-blue-300">Annual Report Portal</span>
-                </h1>
-                <p className="text-xl text-blue-100 mb-8 max-w-2xl">
-                  {isAdminLoggedIn 
-                    ? "Access comprehensive administrative reports, performance insights, and institutional analytics all in one centralized platform."
-                    : "Access comprehensive academic reports, performance insights, and institutional analytics all in one centralized platform."}
-                </p>
-                
-                <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                  <button className="bg-white text-blue-900 px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                    {isAdminLoggedIn ? "Manage Reports" : "Explore Reports"}
-                  </button>
-                  <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1">
-                    View Statistics
-                  </button>
-                </div>
-                
-                <div className="grid grid-cols-3 gap-8 max-w-md">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-300">50+</div>
-                    <div className="text-blue-100 text-sm">Departments</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-300">5000+</div>
-                    <div className="text-blue-100 text-sm">Reports Generated</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-300">24/7</div>
-                    <div className="text-blue-100 text-sm">Access</div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Admin Dashboard Content */}
-              {isAdminLoggedIn && (
-                <div className="flex-1">
-                  <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-2xl">
-                    <div className="mb-6 text-center">
-                      <h3 className="text-2xl font-bold text-white mb-2">Admin Dashboard</h3>
-                      <p className="text-blue-100">Welcome, Administrator</p>
-                    </div>
-                    
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="bg-white/5 p-4 rounded-lg text-center hover:bg-white/10 transition-all duration-300 cursor-pointer">
-                        <div className="text-2xl mb-2">📊</div>
-                        <h4 className="font-semibold">Reports</h4>
-                        <p className="text-sm text-blue-200">Manage all reports</p>
-                      </div>
-                      <div className="bg-white/5 p-4 rounded-lg text-center hover:bg-white/10 transition-all duration-300 cursor-pointer">
-                        <div className="text-2xl mb-2">👥</div>
-                        <h4 className="font-semibold">Users</h4>
-                        <p className="text-sm text-blue-200">Manage users</p>
-                      </div>
-                      <div className="bg-white/5 p-4 rounded-lg text-center hover:bg-white/10 transition-all duration-300 cursor-pointer">
-                        <div className="text-2xl mb-2">⚙️</div>
-                        <h4 className="font-semibold">Settings</h4>
-                        <p className="text-sm text-blue-200">System settings</p>
-                      </div>
-                      <div className="bg-white/5 p-4 rounded-lg text-center hover:bg-white/10 transition-all duration-300 cursor-pointer">
-                        <div className="text-2xl mb-2">📈</div>
-                        <h4 className="font-semibold">Analytics</h4>
-                        <p className="text-sm text-blue-200">View statistics</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  
   // Render Dashboard view
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       {/* Header - Fixed and always visible */}
-      <header className="fixed top-0 w-full z-50 bg-blue-900 shadow-lg">
-        <div className="w-full px-6 py-4">
-          <div className="flex items-center gap-3">
-           
-            <h1 className="text-2xl md:text-4xl font-bold text-white">
-              Annual Report Portal
-            </h1>
-          </div>
+     
+<header className="fixed top-0 w-full z-50 bg-blue-900 shadow-lg">
+  <div className="w-full px-6 py-4 relative">
+    {/* Absolutely centered title */}
+    <h1 className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl md:text-4xl font-bold text-white">
+      Annual Report Portal
+    </h1>
 
-          {/* Navbar */}
-          <nav className="p-3 rounded-lg mt-2 bg-blue-800 shadow-md">
-            <div className="flex flex-col md:flex-row items-center justify-between w-full">
-              {/* Navigation Links - Left Side */}
-              <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-4 md:mb-0">
-                {["Home", "About", "Contact", "Help"].map((item, index) => (
-                  <button
-                    key={index}
-                    onClick={() => item === "Home" ? setCurrentView("home") : openModal(item.toLowerCase())}
-                    className="relative text-white hover:text-blue-200 font-medium transition-all duration-300 group px-3 py-2 rounded-lg hover:bg-white/10"
-                  >
-                    {item}
-                    <span className="absolute left-0 -bottom-0.5 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-                  </button>
-                ))}
-              </div>
+    {/* Optional left content (logo/menu icon) */}
+    <div className="flex items-center gap-3">
+      {/* Example: <img src="/logo.svg" alt="Logo" className="h-8" /> */}
+    </div>
 
-              {/* Admin Login - Right Side */}
-              <div className="mr-6">
-                <button
-                  onClick={() => setCurrentView("login")}
-                  className="bg-white text-blue-700 hover:bg-blue-50 px-4 py-2 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg"
-                >
-                  Admin Login
-                </button>
-              </div>
-            </div>
-          </nav>
+    {/* Navbar */}
+    <nav className="p-3 rounded-lg mt-2 bg-blue-800 shadow-md">
+      <div className="flex flex-col md:flex-row items-center justify-between w-full">
+        {/* Navigation Links */}
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-4 md:mb-0">
+          {["Home", "About", "Contact", "Help"].map((item, index) => (
+            <button
+              key={index}
+              onClick={() =>
+                item === "Home"
+                  ? setCurrentView("home")
+                  : openModal(item.toLowerCase())
+              }
+              className="relative text-white hover:text-blue-200 font-medium transition-all duration-300 group px-3 py-2 rounded-lg hover:bg-white/10"
+            >
+              {item}
+              <span className="absolute left-0 -bottom-0.5 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+            </button>
+          ))}
         </div>
-      </header>
+
+        {/* Admin Login */}
+        <div className="mr-6">
+          <button
+            onClick={() => setCurrentView("login")}
+            className="bg-white text-blue-700 hover:bg-blue-50 px-4 py-2 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg"
+          >
+            Admin Login
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
 
       {/* Add padding to account for fixed header */}
-      <div className="pt-40">
+      <div className="pt-25">
         {/* Hero Slider with Overlay - Full Screen */}
         <div className="relative w-full h-screen overflow-hidden mb-12">
           {slides.map((slide, index) => (
@@ -235,27 +118,30 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
           ))}
           
           {/* Hero Content */}
-          <div className="absolute inset-0 flex items-center justify-center text-center">
-            <div className="text-white max-w-4xl px-6">
-              <h2 className="text-5xl md:text-7xl font-bold mb-6">
-                Welcome to SISTec
-              </h2>
-              <p className="text-2xl md:text-3xl mb-8 font-light">
-                Excellence in Technical Education Since 2007
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button 
-                  onClick={() => setCurrentView("home")}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-                >
-                  Explore Programs
-                </button>
-                <button className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:-translate-y-1">
-                  Virtual Tour
-                </button>
-              </div>
-            </div>
-          </div>
+        <div className="absolute inset-0 flex items-center justify-center text-center">
+  <div className="text-white px-6 text-center w-full overflow-x-auto">
+    <div className="inline-block whitespace-nowrap">
+      <h2 className="text-5xl md:text-7xl font-bold mb-6">
+        Welcome to Annual Report Portal
+      </h2>
+    </div>
+    <p className="text-2xl md:text-3xl mb-8 font-light">
+      Excellence in Technical Education Since 2007
+    </p>
+    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      <button 
+        onClick={() => setCurrentView("home")}
+        className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+      >
+        Explore Programs
+      </button>
+      <button className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:-translate-y-1">
+        Virtual Tour
+      </button>
+    </div>
+  </div>
+</div>
+
 
           {/* Scroll Down Indicator */}
           <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
@@ -410,7 +296,7 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
           
-              <h3 className="text-xl font-bold mb-2">SISTec</h3>
+              
               <p className="text-gray-400">Excellence in Technical Education Since 2007</p>
             </div>
             
@@ -436,7 +322,7 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
           
           <div className="border-t border-gray-800 pt-8 text-center">
             <p className="text-gray-400">
-              &copy; 2025 Sagar Institute of Science & Technology. All rights reserved.
+              &copy; 2025 All rights reserved.
             </p>
           </div>
         </div>
@@ -462,7 +348,7 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
                   <div className="relative h-64 bg-gradient-to-r from-blue-600 to-indigo-700">
                     <div className="absolute inset-0 bg-black opacity-30"></div>
                     <div className="absolute bottom-6 left-6 text-white">
-                      <h2 className="text-4xl font-bold mb-2">About SISTec</h2>
+                    
                       <p className="text-xl">Excellence in Education Since 2007</p>
                     </div>
                   </div>
@@ -586,7 +472,7 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
                             </div>
                             <div>
                               <h4 className="font-semibold text-gray-800">Address</h4>
-                              <p className="text-gray-600">SISTec, Gandhi Nagar<br />Bhopal, Madhya Pradesh 462036</p>
+                          
                             </div>
                           </div>
                           
@@ -606,7 +492,7 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
                             </div>
                             <div>
                               <h4 className="font-semibold text-gray-800">Email</h4>
-                              <p className="text-gray-600">info@sistec.ac.in<br />admission@sistec.ac.in</p>
+                              <p className="text-gray-600">info@ac.in<br />admission@.ac.in</p>
                             </div>
                           </div>
                           

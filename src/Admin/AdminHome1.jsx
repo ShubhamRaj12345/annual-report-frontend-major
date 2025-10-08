@@ -39,9 +39,11 @@ const AdminHome1 = () => {
     setSelectedBranch('');
     if (mainCat === 'Research' && type === 'Department') {
       navigate('/researchad');
+    }else if (mainCat === 'Research' && type === 'Student Placement') {
+    navigate('/publication');
     }
     if (mainCat === 'Finance' && type === 'Department') {
-      navigate('/budgetallocation');
+      navigate('/finance/budgetallocation');
     }
     if (mainCat === 'Finance' && type === 'Expense') {
       navigate('/expensesummary');
@@ -118,15 +120,12 @@ const AdminHome1 = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 bg-white rounded-xl shadow-lg flex items-center justify-center">
-                <span className="text-blue-700 font-bold text-lg">SISTec</span>
+                <span className="text-blue-700 font-bold text-lg">Admin</span>
               </div>
               <div>
                 <h1 className="text-2xl md:text-4xl font-bold text-white">
                   Admin Panel
                 </h1>
-                <p className="text-sm mt-1 text-blue-200">
-                  Sagar Institute of Science & Technology
-                </p>
               </div>
             </div>
             <div className="flex gap-4">
@@ -423,7 +422,7 @@ const AdminHome1 = () => {
       <footer className="bg-white/10 backdrop-blur-md border-t border-white/10 py-6">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <p className="text-blue-200">
-            &copy; 2025 Institute Annual Report Portal - Sagar Institute of Science & Technology
+            &copy; 2025 Institute Annual Report Portal 
           </p>
         </div>
       </footer>

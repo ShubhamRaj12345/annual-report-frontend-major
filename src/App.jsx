@@ -6,10 +6,10 @@ import AdminLogin from './Admin/AdminLogin'
 import AdminHome1 from './Admin/AdminHome1'
 import ComputerScience from './admin-views/academics/ComputerScience';
 import Academics from './Component/front-views/Academics';
-import Finance from './admin-views/finance/Finance'
-import FeeScholarship from './admin-views/finance/FeeScholership'
-import ExpenseSummary from './admin-views/finance/ExpenseSummary'
+// import Finance from './admin-views/finance/Finance'
 import BudgetAllocation from './admin-views/finance/BudgetAllocation'
+import Research from './admin-views/research/Research'
+import Publications from './admin-views/research/Publications'
 
 function App() {
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false)
@@ -46,10 +46,12 @@ function App() {
            <Route path="/computer-science" element={<ComputerScience/>} />
             <Route path="/academics" element={<Academics/>} />
 
-              <Route path="/budgetallocation" element={<Finance/>} />
-               <Route path="/finance/feescholership" element={<FeeScholarship/>} />
-            <Route path="/finance/expensesummary" element={<ExpenseSummary/>} />
+              {/* <Route path="/budgetallocation" element={<Finance/>} /> */}
+               
+        
               <Route path="/finance/budgetallocation" element={<BudgetAllocation/>} />
+                  <Route path="/researchad" element={<Research/>} />
+                       <Route path="/publication" element={<Publications/>} />
 
       </Routes>
     </BrowserRouter>

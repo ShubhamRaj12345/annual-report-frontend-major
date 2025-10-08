@@ -51,6 +51,10 @@ const AdminHome1 = () => {
     if (mainCat === 'Finance' && type === 'Fee') {
       navigate('/feescholer');
     }
+
+    if (mainCat === 'Academics' && type === 'Student Placement') {
+      navigate('/placementhero');
+    }
   };
 
   const handleOptionSelection = (option, e) => {
@@ -163,26 +167,7 @@ const AdminHome1 = () => {
                       >
                         Budget Allocation & Utilization
                       </a>
-                      <a 
-                        href="#" 
-                        onClick={(e) => { 
-                          e.preventDefault(); 
-                          handleCategorySelection('Finance', 'Expense'); 
-                        }}
-                        className="block px-4 py-3 text-gray-700 hover:bg-blue-500 hover:text-white rounded-lg transition-all duration-200"
-                      >
-                        Fee Structure & Scholarship
-                      </a>
-                      <a 
-                        href="#" 
-                        onClick={(e) => { 
-                          e.preventDefault(); 
-                          handleCategorySelection('Finance', 'Fee'); 
-                        }}
-                        className="block px-4 py-3 text-gray-700 hover:bg-blue-500 hover:text-white rounded-lg transition-all duration-200"
-                      >
-                        Expense Summary
-                      </a>
+                    
                     </div>
                   </div>
                 </div>

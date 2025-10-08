@@ -49,7 +49,7 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
       {/* Header - Fixed and always visible */}
      
 <header className="fixed top-0 w-full z-50 bg-blue-900 shadow-lg">
-  <div className="w-full px-6 py-4 relative">
+  <div className="w-full px-4 sm:px-6 py-3 sm:py-4 relative">
     {/* Absolutely centered title */}
     <h1 className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl md:text-4xl font-bold text-white">
       Annual Report Portal
@@ -118,24 +118,24 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
           ))}
           
           {/* Hero Content */}
-        <div className="absolute inset-0 flex items-center justify-center text-center">
-  <div className="text-white px-6 text-center w-full overflow-x-auto">
-    <div className="inline-block whitespace-nowrap">
-      <h2 className="text-5xl md:text-7xl font-bold mb-6">
+         <div className="absolute inset-0 flex items-center justify-center text-center px-4">
+  <div className="text-white w-full max-w-6xl mx-auto">
+    <div className="overflow-x-hidden">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 break-words">
         Welcome to Annual Report Portal
       </h2>
     </div>
-    <p className="text-2xl md:text-3xl mb-8 font-light">
-      Excellence in Technical Education Since 2007
+    <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl mb-6 sm:mb-8 font-light">
+      Excellence of Technical Education 
     </p>
-    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
       <button 
         onClick={() => setCurrentView("home")}
-        className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+        className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-base sm:text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
       >
         Explore Programs
       </button>
-      <button className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:-translate-y-1">
+      <button className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-base sm:text-lg font-semibold transition-all duration-300 transform hover:-translate-y-1">
         Virtual Tour
       </button>
     </div>

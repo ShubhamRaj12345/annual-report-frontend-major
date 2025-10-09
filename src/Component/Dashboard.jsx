@@ -195,7 +195,7 @@ const Dashboard = ({ isAdminLoggedIn, setIsAdminLoggedIn, currentView, setCurren
             
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {[
-                { icon: "📊", title: "Dashboard", link: "/dashboard", color: "from-blue-500 to-blue-600" },
+                { icon: "📊", title: "Dashboard", link: "/", color: "from-blue-500 to-blue-600" },
                 { icon: "🔬", title: "Research", link: "/research", color: "from-green-500 to-green-600" },
                 { icon: "💰", title: "Finance", link: "/finance", color: "from-yellow-500 to-yellow-600" },
                 { icon: "🏢", title: "Infrastructure", link: "/infrastructure", color: "from-purple-500 to-purple-600" },

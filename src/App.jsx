@@ -10,6 +10,9 @@ import BudgetAllocation from './admin-views/finance/BudgetAllocation'
 import Research from './admin-views/research/Research'
 import Publications from './admin-views/research/Publications'
 import PlacementHero from './admin-views/placements/PlacementHero'
+import Civil from './admin-views/academics/Civil'
+import Electricals from './admin-views/academics/Electricals'
+import Mechanical from './admin-views/academics/Mechanical'
 
 function App() {
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false)
@@ -45,17 +48,18 @@ function App() {
 
         <Route path="/admin-home1" element={<AdminHome1 />} />
         <Route path="/computer-science" element={<ComputerScience />} />
-        <Route path="/academics" element={<Academics />} />
-
+        <Route path="/civil" element={<Civil />} />
+        <Route path="/electrical" element={<Electricals />} />
+        <Route path="/mechanical" element={<Mechanical />} />
 
 
 
         <Route path="/finance/budgetallocation" element={<BudgetAllocation />} />
         <Route path="/researchad" element={<Research />} />
         <Route path="/publication" element={<Publications />} />
-          <Route path="/placementhero" element={<PlacementHero />} />
+        <Route path="/placementhero" element={<PlacementHero />} />
 
-         
+      <Route path="/academics" element={<Academics />} />
 
       </Routes>
     </BrowserRouter>

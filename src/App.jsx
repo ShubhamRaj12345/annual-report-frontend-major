@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Dashboard from './Component/Dashboard'
-import AdminLogin from './Admin/AdminLogin'
-import AdminHome1 from './Admin/AdminHome1'
+import AdminLogin from './admin/AdminLogin'
+import AdminHome1 from './admin/AdminHome1'
 import ComputerScience from './admin-views/academics/ComputerScience';
 import Academics from './Component/front-views/Academics';
 // import Finance from './admin-views/finance/Finance'
@@ -13,6 +13,9 @@ import PlacementHero from './admin-views/placements/PlacementHero'
 import Civil from './admin-views/academics/Civil'
 import Electricals from './admin-views/academics/Electricals'
 import Mechanical from './admin-views/academics/Mechanical'
+import Researchmain from './Component/front-views/Researchmain'
+import Placement from './Component/front-views/Placement'
+import Finance from './Component/front-views/Finance'
 
 function App() {
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false)
@@ -60,6 +63,9 @@ function App() {
         <Route path="/placementhero" element={<PlacementHero />} />
 
       <Route path="/academics" element={<Academics />} />
+      <Route path="/research" element={<Researchmain />} />
+      <Route path="/placement" element={<Placement />} />
+      <Route path="/finance" element={<Finance />} />
 
       </Routes>
     </BrowserRouter>
